@@ -1,6 +1,20 @@
 {
   "projects": [
     {
+      "id": "shirt-radar",
+      "title": "Shirt Radar",
+      "description": "Finds underpriced genuine football shirts on Vinted for a reseller, minutes after they are listed. A watcher on his PC fingerprints every new vinted.ee shirt, a Haiku photo check and an Opus match price it against the 17,900-kit Drift King catalogue, and Top deals reach Telegram in about 25 seconds. His grades feed a versioned skill that a nightly review rewrites, live only after he taps Approve.",
+      "url": "https://shirt-radar.vercel.app",
+      "github": "https://github.com/keeltekool/shirt-radar",
+      "image": "/screenshots/shirt-radar.webp",
+      "updatedAt": "2026-12-01",
+      "stack": {
+        "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM + @neondatabase/serverless, @huggingface/transformers (SigLIP 2), Playwright",
+        "services": "Neon PostgreSQL, Cloudflare R2, Vercel fra1 (nightly cron), Claude API (Haiku 5.5, Opus 5.5), Telegram Bot API, Resend (backup email), Drift King contract v1",
+        "howItWorks": "A Node watcher on the owner's PC polls Vinted's newest jerseys anonymously, drops junk by title words and a SigLIP fingerprint price gate, then sends the rest to the cloud: a Haiku photo check on every photo, an Opus pick among the 10 nearest Drift King kits, a fake check, and profit = dealer price x 60% - Vinted price - transport. Deals at the alert limit go to Telegram with grade buttons; spend caps of $3 a day and $60 a month hold in code."
+      }
+    },
+    {
       "id": "thrift-shop-king",
       "title": "Thrift Shop King",
       "description": "A phone web app for thrift-shop hunting: one photo of a vintage football shirt shows the exact kit, then what dealers pay for it in every condition. A SigLIP 2 fingerprint in the browser shortlists 10 of 17,909 kits and Claude Opus 5.5 picks one. Saved shirts live in the Locker, the first screen, and one tap emails a shirt's details to you.",
