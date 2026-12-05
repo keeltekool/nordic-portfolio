@@ -17,15 +17,15 @@
     {
       "id": "shirt-radar",
       "title": "Shirt Radar",
-      "description": "Finds underpriced genuine football shirts on Vinted for a reseller, minutes after they are listed. Free steps on the owner's PC drop junk, banned clubs and sizes outside M, L and XL; a Haiku photo check and a Haiku fake check against dealer photos follow, and only a shirt with proof seen gets the Opus match. Two live hours cost $0.11 for two genuine alerts.",
+      "description": "Finds underpriced genuine football shirts on Vinted for a reseller, minutes after they are listed. Free steps on the owner's PC drop junk, banned clubs and wrong sizes; a Haiku photo check and a Haiku fake check against dealer photos follow, and only a shirt with proof seen gets the Opus match. Label photos a seller sends later get an Opus 5.5 re-check for about $0.11.",
       "url": "https://shirt-radar.vercel.app",
       "github": "https://github.com/keeltekool/shirt-radar",
       "image": "/screenshots/shirt-radar.webp",
-      "updatedAt": "2026-12-03",
+      "updatedAt": "2026-12-05",
       "stack": {
         "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM + @neondatabase/serverless, @huggingface/transformers (SigLIP 2), Playwright",
-        "services": "Neon PostgreSQL, Cloudflare R2, Vercel fra1 (nightly cron), Claude API (Haiku 5.5, Opus 5.5), Telegram Bot API, Resend (backup email), Drift King contract v1",
-        "howItWorks": "A Node watcher on the owner's PC polls Vinted's newest jerseys anonymously and drops junk, sizes outside M, L and XL, seasons after the owner's limit and banned big clubs by title words and a SigLIP fingerprint price gate, all free. Only listings under an hour old go to the cloud: a Haiku photo check picks the likely kit among the 10 nearest Drift King kits, a Haiku fake check compares the listing with up to three dealer photos of that kit and calls it genuine only on proof read in a photo, and only a shirt the alert would send gets the Opus match and the sum (dealer price x 60% - Vinted price - transport). Spend caps of $3 a day and $60 a month hold in code."
+        "services": "Neon PostgreSQL, Cloudflare R2, Vercel fra1 (nightly cron), Claude API (Haiku 5.5, Opus 5.5), Telegram Bot API, Resend (backup email), Drift King contract v1, Käsilane (agent seller-replies)",
+        "howItWorks": "A Node watcher on the owner's PC polls Vinted's newest jerseys anonymously and drops junk, sizes outside M, L and XL, seasons after the owner's limit and banned big clubs by title words and a SigLIP fingerprint price gate, all free. Only listings under an hour old go to the cloud: a Haiku photo check picks the likely kit among the 10 nearest Drift King kits, a Haiku fake check compares the listing with up to three dealer photos of that kit and calls it genuine only on proof read in a photo, and only a shirt the alert would send gets the Opus match and the sum (dealer price x 55% - Vinted price - transport). Spend caps of $3 a day and $60 a month hold in code. Photos that arrive later, uploaded on the decision pack or brought by a Käsilane agent from the one Vinted chat named in its run message, get an Opus 5.5 re-check on top of the earlier verdict and one Telegram message."
       }
     },
     {
