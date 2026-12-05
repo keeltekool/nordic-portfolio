@@ -1,6 +1,20 @@
 {
   "projects": [
     {
+      "id": "uptake",
+      "title": "Uptake",
+      "description": "Reads Anthropic's Claude changelog every day and keeps only what touches my own setup and code. A Sonnet 5.5 cloud routine checks each new entry against my Claude Code setup and an inventory of model IDs and SDK versions across 30 projects, then writes a Must do, Factory or build-idea card, or one line on why it is not mine. Any card pulls into Claude Code as uptake #N.",
+      "url": "https://uptake-sand.vercel.app",
+      "github": "https://github.com/keeltekool/uptake",
+      "image": "/screenshots/uptake.webp",
+      "updatedAt": "2026-12-05",
+      "stack": {
+        "builtWith": "Next.js 16.4, React 19, TypeScript 7, Tailwind CSS 4.3, Drizzle ORM + @neondatabase/serverless, mcp-handler 2.3 + @modelcontextprotocol/server, linkedom (changelog parser), zod 4, Playwright (click-through flows), Drift King design system from Livery in ApplyKit raspberry",
+        "services": "Neon PostgreSQL, Vercel fra1 (hosting + the daily fetch cron), a Claude Code cloud routine on the Max subscription (the judge; the app holds no API key), the app's own MCP server connected in Claude Code, VAIB-X keyless search (bookmark matches), the private claude-setup GitHub repo (setup snapshot and code inventory)",
+        "howItWorks": "A Vercel cron stores new changelog entries at 04:30 UTC. At 05:00 the routine Uptake Judge (Sonnet 5.5 on the Max subscription) clones the claude-setup repo, where a script started at each Claude Code session keeps an inventory of every Claude model ID, beta header and SDK version per project. It maps the skills, hooks, MCP servers and parked ideas, judges each entry, searches the bookmark vault for matches and posts its verdicts through a token-guarded endpoint that enforces the evidence rules and three new ideas a week. On go-live it judged 68 entries into 9 cards."
+      }
+    },
+    {
       "id": "shirt-radar",
       "title": "Shirt Radar",
       "description": "Finds underpriced genuine football shirts on Vinted for a reseller, minutes after they are listed. Free steps on the owner's PC drop junk, banned clubs and sizes outside M, L and XL; a Haiku photo check and a Haiku fake check against dealer photos follow, and only a shirt with proof seen gets the Opus match. Two live hours cost $0.11 for two genuine alerts.",
