@@ -856,16 +856,16 @@
     },
     {
       "id": "gympal",
-      "title": "GymPal",
-      "description": "Fat-loss strength training PWA. Generates tier-based, recency-aware full body workouts with exercise rotation, live timer, swap/shuffle, vault for favorites, and calendar history. Dark mode with lime accent, alternating exercise thumbnails, and iOS-optimized gym UX.",
+      "title": "GymPal 24/7",
+      "description": "A gym companion that turns two taps per visit, Start and End, into a visit calendar, gym time and membership numbers. The session clock is computed from the saved start, so a sleeping iPhone cannot stall it, and a month grid crosses out every visit day. The summary divides the membership price by visits: €120 after one, €3 after forty.",
       "url": "https://gym-app-eight-phi.vercel.app",
       "github": "https://github.com/keeltekool/gympal",
       "image": "/screenshots/gympal.webp",
-      "updatedAt": "2026-03-16",
+      "updatedAt": "2026-12-06",
       "stack": {
-        "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Drizzle ORM",
-        "services": "Clerk (Google auth), Neon PostgreSQL (sessions, exercises, vault, settings), Vercel (hosting)",
-        "howItWorks": "36-exercise catalog with A/B/C tier ratings and 6 movement patterns. Workout generator picks exercises by tier priority and recency from last 2 sessions. Wake Lock API keeps screen on during workouts. Exercise thumbnails crossfade between start/end positions. Weekly progress tracking, streak badges, and session history on calendar with stat cards."
+        "builtWith": "Next.js 16.5, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM, Playwright (click-through suite)",
+        "services": "Clerk (Google auth), Neon PostgreSQL (sessions, exercises, vault, settings and membership), Vercel (hosting, Frankfurt functions)",
+        "howItWorks": "Starting a session is the check-in and ending it the check-out; every number comes from those two timestamps. The server stores the start and the phone recomputes the clock against it each second and on every return to the screen, counting down from the picked 30, 45 or 60 minutes and then up as time over. Ticks and swaps queue on the phone and are replayed when the connection returns. Fixed rules clean up mistakes: under 5 minutes is discarded, a session left open 3 hours closes at its planned length, a visit added by hand counts 45 minutes. Days and months are cut in Europe/Tallinn in SQL. The 36-exercise catalog, the tier-based generator, swap, shuffle and the Vault carry over from the first version. A Playwright suite of 13 flows runs against production as a separate test user at phone and desktop width."
       }
     },
     {
