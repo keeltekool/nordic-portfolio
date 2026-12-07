@@ -857,15 +857,15 @@
     {
       "id": "gympal",
       "title": "GymPal 24/7",
-      "description": "A gym companion that turns two taps per visit, Start and End, into a visit calendar, gym time and membership numbers. The session clock is computed from the saved start, so a sleeping iPhone cannot stall it, and a month grid crosses out every visit day. The summary divides the membership price by visits: €120 after one, €3 after forty.",
+      "description": "A gym companion that turns two taps per visit, Start and End, into a visit calendar, gym time and membership numbers. Workouts come from a generator or from routines built by hand out of 58 exercises, strength at 2 minutes a set and the rowing machine, treadmill or bike by the minute; the default routine starts from one choice on Train.",
       "url": "https://gym-app-eight-phi.vercel.app",
       "github": "https://github.com/keeltekool/gympal",
       "image": "/screenshots/gympal.webp",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-07",
       "stack": {
         "builtWith": "Next.js 16.5, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM, Playwright (click-through suite)",
         "services": "Clerk (Google auth), Neon PostgreSQL (sessions, exercises, vault, settings and membership), Vercel (hosting, Frankfurt functions)",
-        "howItWorks": "Starting a session is the check-in and ending it the check-out; every number comes from those two timestamps. The server stores the start and the phone recomputes the clock against it each second and on every return to the screen, counting down from the picked 30, 45 or 60 minutes and then up as time over. Ticks and swaps queue on the phone and are replayed when the connection returns. Fixed rules clean up mistakes: under 5 minutes is discarded, a session left open 3 hours closes at its planned length, a visit added by hand counts 45 minutes. Days and months are cut in Europe/Tallinn in SQL. The 36-exercise catalog, the tier-based generator, swap, shuffle and the Vault carry over from the first version. A Playwright suite of 13 flows runs against production as a separate test user at phone and desktop width."
+        "howItWorks": "Starting a session is the check-in and ending it the check-out; every number comes from those two timestamps. The server stores the start and the phone recomputes the clock against it each second and on every return to the screen, counting down from the picked 30, 45 or 60 minutes and then up as time over. Ticks and swaps queue on the phone and are replayed when the connection returns. Fixed rules clean up mistakes: under 5 minutes is discarded, a session left open 3 hours closes at its planned length (at least 5 minutes), a visit added by hand counts 45 minutes. Days and months are cut in Europe/Tallinn in SQL. The tier-based generator draws from the first version's 36 exercises; the library holds 58, the 22 added from free-exercise-db including three cardio machines. Routines are built by hand in the Vault with a running total (2 minutes per set at the sets chosen in Settings, cardio at its own 5 to 45 minutes); one is the default, and Custom on Train starts it. A Playwright suite of 14 flows runs against production as a separate test user at phone and desktop width."
       }
     },
     {
