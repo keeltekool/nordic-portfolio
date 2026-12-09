@@ -857,7 +857,7 @@
     {
       "id": "gympal",
       "title": "GymPal 24/7",
-      "description": "A gym companion that turns two taps per visit, Start and End, into a visit calendar, gym time and membership numbers. Workouts come from a generator, from routines built by hand out of 68 exercises, or from Create automatically, which uses only the equipment the owner's home club has. Every screen is one frame from a binding design system: a drift check fails the build on a hand-written control, and the system itself is published to Livery.",
+      "description": "A gym companion that turns two taps per visit, Start and End, into a visit calendar, gym time and membership numbers. Workouts come from a generator, from routines built by hand out of 68 exercises, or from Create automatically, which uses only the equipment the owner's home club has. Every screen is one frame from a binding design system whose drift check fails the build on a hand-written control.",
       "url": "https://gym-app-eight-phi.vercel.app",
       "github": "https://github.com/keeltekool/gympal",
       "image": "/screenshots/gympal.webp",
