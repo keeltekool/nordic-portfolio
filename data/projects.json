@@ -197,16 +197,16 @@
     },
     {
       "id": "radar-check",
-      "title": "Radar-Check",
-      "description": "One page for six info radars: when each last ran, whether it worked, and the command to start the manual ones. Every cloud routine ends its run with one token-guarded POST of OK or failed; the page compares the latest report with the schedule, so a run that never reported shows as MISSED two hours after its slot.",
+      "title": "Intake",
+      "description": "One gateway page for the seven loops that gather info for my builds: when each last ran, whether it is OK, due or missed, and the command to paste for the ones run by hand. It reads three sources in parallel, its own routine reports, Loop Control Center through a read-only key and Uptake through a read-only op, and greys out only the loop whose source fails.",
       "url": "https://radar-check.vercel.app",
       "github": "https://github.com/keeltekool/radar-check",
       "image": "/screenshots/radar-check.webp",
-      "updatedAt": "2026-09-24",
+      "updatedAt": "2026-12-14",
       "stack": {
-        "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, @neondatabase/serverless (raw SQL, one table), Playwright, IBM Plex Mono + Libre Caslon Text (VAIB design system, archival mono on warm paper)",
-        "services": "Neon PostgreSQL (reports), Vercel fra1 (hosting, git-connected), Claude cloud routines (five radar routines report their own run status)",
-        "howItWorks": "Each cloud routine ends its run with one token-guarded POST of OK or failed. The page reads the latest report per radar and compares it with the routine schedule, so a run that never reported shows as MISSED two hours after its slot. Manual loops get a copy-to-terminal chip instead of tracking."
+        "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, @neondatabase/serverless (raw SQL, one table), Playwright (186-check click-through suite), Archivo Black + Archivo + Space Mono (Livery Prindipesa, toned down)",
+        "services": "Neon PostgreSQL (reports), Vercel fra1 (hosting, git-connected), Claude cloud routines (POST their run status), Loop Control Center (read-only key), Uptake (read-only last-runs op)",
+        "howItWorks": "Cloud routines end each run with one token-guarded POST of OK or failed; the page compares the latest report with the cron, so a silent run shows as Missed two hours after its slot. Loops run by hand follow Loop Control Center's own rule: Due at one interval since the last run, Long overdue at two. A status list sorted by last run sits over one picture card per loop."
       }
     },
     {
