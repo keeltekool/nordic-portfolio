@@ -380,15 +380,15 @@
     {
       "id": "livery",
       "title": "Livery",
-      "description": "A vault for the design systems of past builds. One push command stores a system the way it was built: source screenshots, a DESIGN.md, exact tokens and a runnable starter with page templates, verified byte by byte after upload. Any new app pulls it through MCP, REST or a shadcn registry; in a test, a fresh Claude session rebuilt a page from the vault alone.",
+      "description": "A vault for the design systems of past builds and of reference sites. One push command stores a system the way it was built: DESIGN.md, exact tokens, a runnable starter, its rules, a shot of every element with its states and a live sandboxed board, verified byte by byte. In a test, a fresh Claude session built a page the source never had from the vault alone.",
       "url": "https://livery-sooty.vercel.app",
       "github": "https://github.com/keeltekool/livery",
       "image": "/screenshots/livery.webp",
-      "updatedAt": "2026-10-04",
+      "updatedAt": "2026-12-17",
       "stack": {
         "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM, mcp-handler + zod, yaml, JSZip, Playwright (push command and checks)",
         "services": "Neon PostgreSQL (systems, files, versions, share links, hashed API keys), Cloudflare R2 (starter files, screenshots, staged uploads), Vercel (hosting), Google Fonts",
-        "howItWorks": "A design system is stored the way it was built: the screenshots it started from, a DESIGN.md in Google's open format, the exact tokens, a runnable starter app with page templates, and screenshots of the original next to the starter at desktop and phone width. One push command validates the package, builds the starter, captures both and verifies every byte after upload. A new project pulls it through MCP, REST or a shadcn registry; in a test, a fresh Claude session rebuilt a page from the vault alone. The server uses no AI, and its token export validates against the W3C DTCG 2025.10 schema."
+        "howItWorks": "A design system is stored the way it was built: the screenshots it started from, a DESIGN.md in Google's open format, the exact tokens, a runnable starter app with page templates, and screenshots of the original next to the starter at desktop and phone width. One push command validates the package, builds the starter, captures both and verifies every byte after upload. A new project pulls it through MCP, REST or a shadcn registry; in a test, a fresh Claude session rebuilt a page from the vault alone. A reference site is first extracted into a canvas of values, numbered rules and rebuilt elements, then stored as optional Rules, Elements and a live board served under a sandboxed CSP; a system without them is unchanged. The server uses no AI, and its token export validates against the W3C DTCG 2025.10 schema."
       }
     },
     {
