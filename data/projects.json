@@ -15,6 +15,19 @@
       }
     },
     {
+      "id": "prospector",
+      "title": "Prospector",
+      "description": "A second-hand sweeper run from VS Code: type \"sweep yaga\" or \"sweep osta.ee\" and that site's football shirts are judged as Shirt Radar judges them. Shirt Radar's own steps, imported from its folder, and Drift King's prices check each listing on a Claude subscription, and finds land in a PIN-locked app with both links. The first whole Yaga sweep read 28,854 listings and found 2 shirts worth buying.",
+      "url": "https://prospector-ee.vercel.app",
+      "image": "/screenshots/prospector.webp",
+      "updatedAt": "2026-12-21",
+      "stack": {
+        "builtWith": "Node 24 TypeScript motor run directly (no build), Next.js 16, React 19, Tailwind CSS 4, @neondatabase/serverless (no ORM), sharp, transformers.js SigLIP 2 on the graphics chip (DirectML), Playwright, the Plepic design system from Livery (Bitter, Hanken Grotesk, JetBrains Mono)",
+        "services": "Claude Code on the subscription (every model call; no API key anywhere), Claude in Chrome (browsed sites: osta.ee, Facebook Marketplace), Neon PostgreSQL (its own project; read-only views into Shirt Radar and Drift King), Cloudflare R2 (find photos), Vercel fra1 (the app behind a PIN), a local Thrift Shop King for the kit match",
+        "howItWorks": "The ask names the site and any one-off rule (\"max price 60\"). Yaga has a reader that walks every feed; any other site is read in his own Chrome, where page scripts collect the listings and hand them to the PC. The football motor is Shirt Radar's code imported from its folder, guarded by the blob ids of the copied step order: free rules, a photo look against Drift King's kits with a floor proven blind on 400 photos, then the paid checks on the subscription. Finds land in the chat and the app with the listing link, the dealer link and the evidence."
+      }
+    },
+    {
       "id": "shirt-radar",
       "title": "Shirt Radar",
       "description": "Finds underpriced genuine football shirts, 1970s-90s Italian sportswear and retro NBA jerseys on Vinted for a reseller, minutes after they are listed. Three radars run side by side: free steps on the owner's PC drop junk, then Claude reads every photo against genuine dealer photos and the code scores realness out of 95. Each radar has its own Settings, pause, spend caps and Telegram bot.",
