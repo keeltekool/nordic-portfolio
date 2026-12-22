@@ -323,15 +323,15 @@
     {
       "id": "prindipesa",
       "title": "Prindipesa",
-      "description": "An Estonian 3D-model discovery “nest” for my 10-year-old son: he types what he’s obsessed with, an AI hunt browses six model platforms, and he gets ~6 kid-safe curated models per topic. Hearts become his print wishlist for the day his saved-up printer arrives.",
+      "description": "An Estonian 3D-model nest for my 10-year-old son: an AI hunt brings free models for the topics he types in, and his hearts become the print list. For his new Bambu Lab P2S Combo, one list cuts 527 favourites to the 175 it can print right away, ordered by the filament at home, and a picture handbook teaches the machine in 33 how-tos. Both stay hidden until he gets the printer.",
       "url": "https://prindipesa.vercel.app",
       "github": "https://github.com/keeltekool/prindipesa",
       "image": "/screenshots/prindipesa.webp",
-      "updatedAt": "2026-07-27",
+      "updatedAt": "2026-12-22",
       "stack": {
-        "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM, Playwright (hunt scraping + full E2E battery), react-markdown, Archivo Black + Archivo + Space Mono (outlined-path wordmark SVGs regenerated from a font-fallback design defect)",
-        "services": "Neon PostgreSQL (keywords, sources, models, favorites, loop-maintained lessons; EU region with Vercel functions pinned to fra1 beside it), Loop Control Center (manual-only prindipesa-ingest trigger), Vercel (hosting, installable PWA)",
-        "howItWorks": "The app never scrapes — it only reads the DB, so it works fully between hunts. The owner-triggered loop is the sole writer: it corrects the kid's raw keywords phonetically, live-browses MakerWorld/Printables/Thingiverse/Thangs/MyMiniFactory/Cults3D (fresh browser per query where rate limits demand), drops weapons/NSFW/horror before anything touches the database, curates across sources for beginner printability over raw popularity, and ships every card with a direct source link and a same-origin thumbnail proxy that survives hotlink-blocking CDNs."
+        "builtWith": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM, sharp (card-sized pictures), dnd-kit (print queue), Playwright (hunt, page reading and the full click-through), react-markdown, Archivo Black + Archivo + Space Mono (outlined-path wordmark SVGs)",
+        "services": "Neon PostgreSQL (keywords, models, favorites, print facts, lessons; EU region with Vercel functions pinned to fra1 beside it), Loop Control Center (manual prindipesa-ingest trigger), Claude cloud routine (ten new topic ideas every Friday), Vercel (hosting, installable PWA)",
+        "howItWorks": "The app never scrapes: an owner-triggered loop corrects the raw keywords phonetically, hunts MakerWorld and Thangs in fresh browsers, keeps only models confirmed free on their own page, and a Claude session on the subscription picks about six per topic. The same page visit stores what the P2S needs for each MakerWorld model: its own print time, grams, plates, colours and ratings. Prindi kohe lists what passes (one plate, PLA, up to four colours, under 8 hours and 250 g, rated 4.5 by ten or more people, no glue or bought parts), his queue first, then what fits the colours the family clicked in, then what misses a colour. Every hunt rechecks the list, and a check that would drop over a quarter of it at once saves nothing. The Bambu handbook covers the printer and AMS, filament, MakerWorld, finishing, problems and own models, with marks drawn on real pictures. One switch opens the handbook and the list together; until then a private link shows them for two hours."
       }
     },
     {
